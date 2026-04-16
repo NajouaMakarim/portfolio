@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Najoua Makarim | Portfolio & CV - Gestion d'Entreprise</title>
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary: #0f172a;
+      --text: #1e293b;
+      --text-light: #475569;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ===== TYPOGRAPHIE ===== */
+    h1, h2, h3 {
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 3.6rem);
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--secondary);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 52px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      border-radius: 4px;
+    }
+
+    /* ===== HEADER / HERO ===== */
+    .hero {
+      padding: 70px 0 60px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e2f0fd 100%);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero-text h2 {
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .intro {
+      font-size: 1.08rem;
+      color: var(--text-light);
+      margin: 24px 0 32px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn i {
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .hero-image {
+      flex-shrink: 0;
+    }
+
+    .hero-image img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid white;
+      background: #eef2ff;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section.alt {
+      background: var(--bg-alt);
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      height: 100%;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    /* ===== GRIDS ===== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    /* ===== LISTES ===== */
+    .card ul {
+      list-style: none;
+    }
+
+    .card li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 450;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card li i {
+      color: var(--primary);
+      width: 22px;
+      font-size: 1rem;
+    }
+
+    /* ===== PROJETS ===== */
+    .project-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+    }
+
+    .project-content {
+      padding: 24px;
+      flex: 1;
+    }
+
+    .project-content h3 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      list-style: none;
+    }
+
+    .timeline li {
+      padding: 14px 0;
+      border-left: 3px solid var(--primary);
+      padding-left: 28px;
+      margin-left: 12px;
+      position: relative;
+    }
+
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 20px;
+      width: 14px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .timeline strong {
+      color: var(--primary);
+      margin-right: 10px;
+      font-weight: 700;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-card {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-card p {
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+    }
+
+    .contact-card i {
+      color: var(--primary);
+      width: 28px;
+      font-size: 1.2rem;
+    }
+
+    .contact-card a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+
+    .contact-card a:hover {
+      border-bottom-color: var(--primary);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--secondary);
+      color: white;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      border: 2px solid white;
+      z-index: 999;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-4px);
+    }
+
+    /* ===== FLÈCHES DE NAVIGATION GAUCHE ===== */
+    .nav-arrows {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .nav-arrow {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+
+    .nav-arrow:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    .nav-arrow:active {
+      transform: scale(0.95);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 35px;
+      }
+
+      .hero-text h2 {
+        font-size: 1.3rem;
+      }
+
+      .intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image img {
+        width: 220px;
+        height: 220px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .contact-card p {
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .nav-arrows {
+        bottom: 20px;
+        left: 20px;
+        gap: 8px;
+      }
+      .nav-arrow, .back-to-top {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card, .project-card {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .grid-3 .card:nth-child(2) { animation-delay: 0.08s; }
+    .grid-3 .card:nth-child(3) { animation-delay: 0.16s; }
+  </style>
+</head>
+<body id="top">
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="tag"><i class="fas fa-briefcase"></i> Portfolio interactif / CV en ligne</span>
+          <h1>Najoua Makarim</h1>
+          <h2><i class="fas fa-chart-line"></i> Gestion d'entreprise & Management</h2>
+          <p class="intro">
+            Étudiante motivée en gestion d'entreprise, rigoureuse et tournée vers l'innovation. 
+            À la recherche d'un stage pour mettre en œuvre mes compétences en analyse financière, organisation et gestion de projet.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projets" class="btn"><i class="fas fa-arrow-down"></i> Voir projets</a>
+            <!-- LIEN DE TÉLÉCHARGEMENT DU CV (fichier PDF à placer dans le dossier) -->
+            <a href="https://www.mediafire.com/file/hs3wqyz97ycfvq8/CV_Najoua_Makarim.pdf.pdf/file" download class="btn btn-outline"><i class="fas fa-download"></i> Télécharger CV (PDF)</a>            <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Me contacter</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <!-- PHOTO : remplacez "ma-photo.jpg" par le chemin réel de votre photo -->
+          <img src="ma-photo.jpg" alt="Photo Najoua Makarim - profil gestionnaire">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- À PROPOS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">À propos de moi</h2>
+      <div class="card">
+        <p style="font-size: 1.08rem; line-height: 1.6;">
+          <i class="fas fa-quote-left" style="color: var(--primary); opacity: 0.6; margin-right: 8px;"></i>
+          Je suis étudiante en gestion d'entreprise, passionnée par le domaine du management et de l'organisation des entreprises. 
+          Au cours de mon parcours, j'ai acquis des connaissances solides en comptabilité, gestion financière et ressources humaines. 
+          Je suis une personne sérieuse, motivée et organisée, dotée d'un excellent esprit d'équipe. 
+          Actuellement à la recherche d'un stage enrichissant pour développer mes compétences et acquérir une expérience professionnelle concrète.
+          <i class="fas fa-quote-right" style="color: var(--primary); opacity: 0.6; margin-left: 8px;"></i>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Mes compétences</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><i class="fas fa-calculator"></i> Techniques métier</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Comptabilité générale & analytique</li>
+            <li><i class="fas fa-check-circle"></i> Analyse financière (ratios, rentabilité)</li>
+            <li><i class="fas fa-check-circle"></i> Gestion des ressources humaines</li>
+            <li><i class="fas fa-check-circle"></i> Gestion administrative & facturation</li>
+            <li><i class="fas fa-chart-simple"></i> Prévisions financières & business plan</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-laptop-code"></i> Outils & logiciels</h3>
+          <ul>
+            <li><i class="fas fa-file-excel"></i> Excel (tableaux croisés, formules)</li>
+            <li><i class="fas fa-file-word"></i> Word / PowerPoint</li>
+            <li><i class="fab fa-git-alt"></i> Git & GitHub</li>
+            <li><i class="fas fa-chart-line"></i> Outils SEO & Meta Ads (bases)</li>
+            <li><i class="fab fa-python"></i> Python pour le web scraping</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-heart"></i> Soft skills</h3>
+          <ul>
+            <li><i class="fas fa-comments"></i> Communication assertive</li>
+            <li><i class="fas fa-calendar-check"></i> Organisation & planification</li>
+            <li><i class="fas fa-users"></i> Travail en équipe transverse</li>
+            <li><i class="fas fa-hourglass-half"></i> Gestion du temps & priorités</li>
+            <li><i class="fas fa-lightbulb"></i> Résolution de problèmes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="section" id="projets">
+    <div class="container">
+      <h2 class="section-title">Projets académiques & réalisations</h2>
+      <div class="grid-3">
+        <article class="project-card">
+          <div class="project-img"><i class="fas fa-chart-pie"></i></div>
+          <div class="project-content">
+            <h3>Analyse financière approfondie</h3>
+            <p>Étude de cas sur la rentabilité d'une PME locale. Recommandations stratégiques basées sur les ratios financiers (ROE, CAF, BFR). Proposition d'optimisation des coûts.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-img"><i class="fas fa-building"></i></div>
+          <div class="project-content">
+            <h3>Projet d'étude en gestion d'entreprise fictive</h3>
+            <p>Création d'une entreprise fictive : analyse des coûts, élaboration d’un budget prévisionnel, mise en place de stratégies d’amélioration de la performance.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-img"><i class="fas fa-file-signature"></i></div>
+          <div class="project-content">
+            <h3>Business Plan complet (startup fictive)</h3>
+            <p>Étude de marché, plan marketing, prévisions financières sur 3 ans et analyse de seuil de rentabilité. Présentation devant un jury d'enseignants.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION + CERTIFICATS (fusion intelligente mais séparée pour lisibilité) -->
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Parcours & certifications</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-graduation-cap"></i> Formation</h3>
+          <ul class="timeline" style="margin-top: 10px;">
+            <li><strong>2020-2021</strong> Baccalauréat Sciences de la Vie et de la Terre</li>
+            <li><strong>2024-2026</strong> Formation professionnelle en Gestion des Entreprises</li>
+            <li><strong>2025</strong> Stage industriel (30j) – Service Achats & Vente</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-certificate"></i> Certifications & formations complémentaires</h3>
+          <ul>
+            <li><i class="fab fa-meta"></i> Intro to engaging Meta Ads with AI – 2026</li>
+            <li><i class="fas fa-robot"></i> Prompt Engineering & AI Tools (Dubai Future Foundation) – 2026</li>
+            <li><i class="fab fa-github"></i> Intro to Git & GitHub – 2026</li>
+            <li><i class="fas fa-chart-line"></i> Intro to AI-driven SEO – 2026</li>
+            <li><i class="fas fa-microchip"></i> Intro to Artificial Intelligence – 2026</li>
+            <li><i class="fab fa-python"></i> Scrape the web with Python – 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCE / STAGES -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Expérience & engagement</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-industry"></i> Stage en entreprise industrielle</h3>
+          <p><strong><i class="far fa-calendar-alt"></i> Durée :</strong> 30 jours – 2025</p>
+          <p>Participation active au service Achats et Ventes : suivi des commandes fournisseurs, appui aux tâches comptables (saisie, rapprochements), organisation et archivage des documents administratifs. Développement de la rigueur et de la réactivité.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-hand-sparkles"></i> Projet associatif étudiant</h3>
+          <p><strong><i class="far fa-calendar-alt"></i> Période :</strong> 2024 – 2025</p>
+          <p>Membre actif d’une association étudiante : organisation d’événements (conférences, ateliers), gestion de budget alloué, coordination d’équipe de 8 membres. Renforcement des compétences en leadership et gestion de projets collectifs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section alt" id="contact">
+    <div class="container">
+      <h2 class="section-title">Restons connectés</h2>
+      <div class="card contact-card">
+        <p><i class="fas fa-envelope"></i> <strong>Email :</strong> <a href="mailto:najouamakarim@gmail.com">najouamakarim@gmail.com</a></p>
+        <p><i class="fas fa-phone-alt"></i> <strong>Téléphone :</strong> <a href="tel:+212695455993">+212 6 95 45 59 93</a></p>
+        <p><i class="fas fa-map-pin"></i> <strong>Adresse :</strong> Rue 33 N°01 Oujeh Arousse, Meknès, Maroc</p>
+        <p><i class="fab fa-linkedin"></i> <strong>LinkedIn :</strong> <a href="https://ma.linkedin.com/in/najoua-makarim-213a9139a" target="_blank" rel="noopener noreferrer">linkedin.com/in/najoua-makarim</a></p>
+        <p><i class="fas fa-globe"></i> <strong>Portfolio :</strong> <a href="#" style="cursor:default;">najoua-makarim.pro (en ligne)</a></p>
+        <!-- Rappel téléchargement CV dans le contact également (optionnel) -->
+        <div style="margin-top: 20px;">
+          <a href="CV_Najoua_Makarim.pdf" download class="btn" style="background: #1e293b; border-color:#1e293b;"><i class="fas fa-file-pdf"></i> Télécharger mon CV officiel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Najoua Makarim – Étudiante en Gestion d'Entreprise | Portfolio dynamique</p>
+      <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">Mise à jour : Mars 2026</p>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP (flèche droite) -->
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- FLÈCHES DE NAVIGATION GAUCHE (HAUT/BAS) -->
+  <div class="nav-arrows">
+    <div class="nav-arrow" id="scrollUpBtn" title="Défiler vers le haut">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+    <div class="nav-arrow" id="scrollDownBtn" title="Défiler vers le bas">
+      <i class="fas fa-arrow-down"></i>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Back to top visibility
+      const backToTop = document.getElementById('backToTop');
+      const scrollUpBtn = document.getElementById('scrollUpBtn');
+      const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 350) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+
+      // Gestion smooth pour ancres internes existantes (#...)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const hash = this.getAttribute('href');
+          if (hash === "#" || hash === "#top") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const targetElement = document.querySelector(hash);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Fonctions de défilement fluide pour les flèches gauche (sauts de 85% de la hauteur écran)
+      function smoothScrollUp() {
+        const currentPos = window.scrollY;
+        if (currentPos <= 0) return;
+        const step = window.innerHeight * 0.85;
+        let newPos = currentPos - step;
+        if (newPos < 0) newPos = 0;
+        window.scrollTo({ top: newPos, behavior: 'smooth' });
+      }
+
+      function smoothScrollDown() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const currentPos = window.scrollY;
+        if (currentPos >= maxScroll) return;
+        const step = window.innerHeight * 0.85;
+        let newPos = currentPos + step;
+        if (newPos > maxScroll) newPos = maxScroll;
+        window.scrollTo({ top: newPos, behavior: 'smooth' });
+      }
+
+      if (scrollUpBtn) scrollUpBtn.addEventListener('click', (e) => { e.preventDefault(); smoothScrollUp(); });
+      if (scrollDownBtn) scrollDownBtn.addEventListener('click', (e) => { e.preventDefault(); smoothScrollDown(); });
+
+      // correction mineure: gestion image placeholder si la photo n'existe pas (sans casser l'UI)
+      const profileImg = document.querySelector('.hero-image img');
+      if (profileImg) {
+        profileImg.onerror = function() {
+          this.onerror = null;
+          this.src = 'https://ui-avatars.com/api/?background=2563eb&color=fff&rounded=true&size=280&name=Najoua+Makarim';
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
